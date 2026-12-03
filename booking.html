@@ -1,122 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boka bord – Kafé Hörnet</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boka bord – Kafé Hörnet</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">Kafé Hörnet</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          Meny ☰
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Huvudmeny">
+          <ul>
+            <li><a href="index.html">Start</a></li>
+            <li><a href="menu.html">Meny</a></li>
+            <li><a href="booking.html" aria-current="page">Boka bord</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">Kafé Hörnet</a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Meny ☰</button>
-      <nav id="main-nav" class="main-nav" aria-label="Huvudmeny">
+    <main class="container booking-layout">
+      <!-- ===== VÄNSTER: rubrik + formulär ===== -->
+      <div class="booking-main">
+        <div id="booking-content">
+          <h1>Boka bord</h1>
+          <p class="lead">
+            Fyll i formuläret så bekräftar vi via e-post inom en timme under
+            öppettid. Sällskap över 8 personer: ring oss.
+          </p>
+
+          <form
+            id="booking-form"
+            class="booking-form"
+            action="#"
+            method="post"
+            novalidate
+          >
+            <div class="field">
+              <label for="name">Namn</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-describedby="name-error"
+              />
+              <p class="error-message" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">E-post</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-describedby="email-error"
+              />
+              <p class="error-message" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="date">Datum</label>
+              <input
+                type="date"
+                id="date"
+                name="date"
+                required
+                aria-describedby="date-error"
+              />
+              <p class="error-message" id="date-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="time">Tid</label>
+              <select id="time" name="time">
+                <option>09:00</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>12:00</option>
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="guests">Antal personer</label>
+              <input
+                type="number"
+                id="guests"
+                name="guests"
+                min="1"
+                max="8"
+                required
+                aria-describedby="guests-error"
+              />
+              <p class="error-message" id="guests-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">Meddelande (frivilligt)</label>
+              <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="button">Skicka bokning</button>
+          </form>
+        </div>
+
+        <!-- Den gröna bekräftelserutan. "hidden" = dold tills JS visar den. -->
+        <div id="confirmation" class="confirmation" role="status" hidden></div>
+      </div>
+
+      <!-- ===== HÖGER: Bra att veta ===== -->
+      <aside class="info-box">
+        <h2>Bra att veta</h2>
         <ul>
-          <li><a href="index.html">Start</a></li>
-          <li><a href="menu.html">Meny</a></li>
-          <li><a href="booking.html" aria-current="page">Boka bord</a></li>
+          <li>Bordet hålls i 15 minuter efter bokad tid.</li>
+          <li>Vi har barnstolar och plats för barnvagn.</li>
+          <li>Hundar är välkomna på uteserveringen.</li>
         </ul>
-      </nav>
-    </div>
-  </header>
+      </aside>
+    </main>
 
-  <main class="container booking-layout">
-
-    <!-- ===== VÄNSTER: rubrik + formulär ===== -->
-    <div class="booking-main">
-
-      <!-- Allt i den här lådan döljs när bokningen är klar (steg 5). -->
-      <div id="booking-content">
-      <h1>Boka bord</h1>
-      <p class="lead">Fyll i formuläret så bekräftar vi via e-post inom en timme under öppettid. Sällskap över 8 personer: ring oss.</p>
-
-      <!-- novalidate = stäng av webbläsarens egen kontroll, vi gör den i JS -->
-      <form id="booking-form" class="booking-form" action="#" method="post" novalidate>
-
-        <div class="field">
-          <label for="name">Namn</label>
-          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
-          <p class="error-message" id="name-error"></p>
+    <footer class="site-footer">
+      <div class="container footer-columns">
+        <div>
+          <h2>Hitta hit</h2>
+          <address>
+            Hörngatan 12, 118 65 Stockholm.<br />Två minuter från Mariatorgets
+            tunnelbana.
+          </address>
         </div>
-
-        <div class="field">
-          <label for="email">E-post</label>
-          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
-          <p class="error-message" id="email-error"></p>
+        <div>
+          <h2>Öppettider</h2>
+          <p>Måndag–fredag 07.30–18.00<br />Lördag–söndag 09.00–17.00</p>
         </div>
-
-        <div class="field">
-          <label for="date">Datum</label>
-          <input type="date" id="date" name="date" required aria-describedby="date-error">
-          <p class="error-message" id="date-error"></p>
+        <div>
+          <h2>Kontakt</h2>
+          <p>
+            <a href="mailto:hej@kafehornet.example">hej@kafehornet.example</a
+            ><br />
+            <a href="tel:+46812345678">08-123 456 78</a>
+          </p>
         </div>
-
-        <div class="field">
-          <label for="time">Tid</label>
-          <select id="time" name="time">
-            <option>09:00</option>
-            <option>10:00</option>
-            <option>11:00</option>
-            <option>12:00</option>
-            <option>13:00</option>
-            <option>14:00</option>
-            <option>15:00</option>
-            <option>16:00</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="guests">Antal personer</label>
-          <input type="number" id="guests" name="guests" min="1" max="8" required aria-describedby="guests-error">
-          <p class="error-message" id="guests-error"></p>
-        </div>
-
-        <div class="field">
-          <label for="message">Meddelande (frivilligt)</label>
-          <textarea id="message" name="message" rows="5"></textarea>
-        </div>
-
-        <button type="submit" class="button">Skicka bokning</button>
-      </form>
       </div>
+      <p class="container copyright">© Kafé Hörnet 2026</p>
+    </footer>
 
-      <!-- Den gröna bekräftelserutan. "hidden" = dold tills JS visar den. -->
-      <div id="confirmation" class="confirmation" role="status" hidden></div>
-    </div>
-
-    <!-- ===== HÖGER: Bra att veta ===== -->
-    <aside class="info-box">
-      <h2>Bra att veta</h2>
-      <ul>
-        <li>Bordet hålls i 15 minuter efter bokad tid.</li>
-        <li>Vi har barnstolar och plats för barnvagn.</li>
-        <li>Hundar är välkomna på uteserveringen.</li>
-      </ul>
-    </aside>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-columns">
-      <div>
-        <h2>Hitta hit</h2>
-        <address>Hörngatan 12, 118 65 Stockholm.<br>Två minuter från Mariatorgets tunnelbana.</address>
-      </div>
-      <div>
-        <h2>Öppettider</h2>
-        <p>Måndag–fredag 07.30–18.00<br>Lördag–söndag 09.00–17.00</p>
-      </div>
-      <div>
-        <h2>Kontakt</h2>
-        <p><a href="mailto:hej@kafehornet.example">hej@kafehornet.example</a><br>
-          <a href="tel:+46812345678">08-123 456 78</a></p>
-      </div>
-    </div>
-    <p class="container copyright">© Kafé Hörnet 2026</p>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

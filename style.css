@@ -1,0 +1,483 @@
+:root {
+  --bg: #fbf7f2; /* bakgrund, varm vit */
+  --text: #2b2118; /* text, mörkbrun */
+  --accent: #b5502b; /* knappar, länkar, priser */
+  --accent-dark: #8f3e20; /* hover */
+  --green: #5e7f5a; /* etiketter, bekräftelse */
+  --light: #f1e8dc; /* ljus ruta */
+  --border: #e6dccf; /* ram på kort */
+  --error: #c0392b; /* fel */
+  --muted: #6b5e52; /* gråbrun text (egen, matchar mockupen) */
+}
+
+/* ---------- 2. Grundinställningar ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+/* Mobilstorlekar först – större på dator längst ner i filen. */
+h1 {
+  font-size: 2.25rem;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h3 {
+  font-size: 1.25rem;
+}
+
+/* Bilder får inte bli bredare än det de ligger i. */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* Adresser visas som normal text*/
+address {
+  font-style: normal;
+}
+
+/* ---------- 3. Återanvändbara byggklossar ---------- */
+
+/* Max innehållsbredd 1100 px, centrerad, 24 px marginal i sidled. */
+.container {
+  max-width: 1148px; /* 1100 + 24 + 24 */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+/* Knappar */
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.info-box {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* ---------- 4. Sidhuvud ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+}
+
+/* Länken till sidan*/
+.main-nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--accent);
+}
+
+.nav-toggle {
+  font: inherit;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- 5. Startsidan ---------- */
+
+main {
+  padding-top: 48px;
+}
+
+/* Luft mellan de stora delarna på startsidan. */
+.hero,
+.favorites {
+  margin-bottom: 56px;
+}
+
+.hero-image {
+  border-radius: 12px;
+}
+
+/* Kort: vit, 1 px ram, rundade hörn. */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden; /* klipper bildens hörn så de blir runda */
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+/* Bilden fyller hela kortets bredd. */
+.card img {
+  width: 100%;
+}
+
+.card-body {
+  padding: 16px 24px 24px;
+}
+
+.card-body p {
+  margin: 0 0 12px;
+}
+
+/* ---------- 6. Menysidan ---------- */
+
+.menu-section {
+  margin-bottom: 48px;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Namnen ska vara i brödtext, skriver över h3-regeln. */
+.item-name {
+  font-family: system-ui, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.item-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.menu-item .price {
+  margin: 0;
+}
+
+/* Grön etikett "vegansk" */
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 10px;
+  border-radius: 999px; /* stort tal = helt runda ändar */
+  background: var(--green);
+  color: #fff;
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+/* ---------- 7. Formuläret ---------- */
+
+.field {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cfc4b6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+/* Tydlig markering när man står i ett fält */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Röd ram. visar error etc */
+.invalid {
+  border-color: var(--error);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin: 6px 0 0;
+}
+
+/* Tomt felmeddelande = ta ingen plats alls. */
+.error-message:empty {
+  display: none;
+}
+
+/* Den gröna rutan "Tack Namn! …" */
+.confirmation {
+  background: #e4eee2; /* ljus version av --green */
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  padding: 24px;
+  color: #2f4a2c; /* mörk version av --green */
+}
+
+/* ---------- 8. Sidfot ---------- */
+
+.site-footer {
+  background: var(--light);
+  margin-top: 96px;
+  padding: 48px 0 24px;
+  font-size: 1rem;
+}
+
+.site-footer h2 {
+  font-size: 1.25rem;
+}
+
+/* Bara texten I kolumnerna */
+.footer-columns p,
+.footer-columns address {
+  margin: 0;
+}
+
+.copyright {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 24px;
+}
+
+/* ---------- 9. Sidhuvud: logga vänster, knapp höger ---------- */
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap; /* nav får hoppa ner på egen rad */
+  justify-content: space-between; /* logga (space) knapp */
+  align-items: center; /* centrerat på höjden */
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+/* Mobil: länkarna dolda tills man klickar på "Meny ☰" */
+.main-nav {
+  display: none;
+  width: 100%; /* egen hel rad under logga + knapp */
+}
+
+.main-nav.is-open {
+  display: block;
+}
+
+.main-nav ul {
+  padding-top: 8px;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 8px 0; /* större yta att trycka på med tummen */
+}
+
+/* ---------- 10. Kort, menyrader, bokning, sidfot ---------- */
+
+/* Hero: text ovanför bild, med luft emellan, på mobil. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Korten: staplade med mellanrum på mobil. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Menyrad: namn + beskrivning till vänster, pris till höger.
+   Gäller både mobil och dator. */
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.menu-item .price {
+  white-space: nowrap; /* "129 kr" delas INTE på två rader */
+}
+
+/* Bokning: formulär och "Bra att veta" staplade på mobil. */
+.booking-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Sidfot: kolumnerna staplade på mobil. */
+.footer-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================================
+   11. DATOR – allt här inne gäller bara från 700 px och uppåt
+   ========================================================= */
+@media (min-width: 700px) {
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+
+  .info-box {
+    padding: 32px 40px;
+  }
+
+  .hero,
+  .favorites {
+    margin-bottom: 80px;
+  }
+
+  /* Sidhuvud: knappen bort, länkarna alltid synliga, på rad. */
+  .nav-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: 32px;
+    padding-top: 0;
+  }
+
+  .main-nav a {
+    padding: 0;
+  }
+
+  /* Hero: text vänster, bild höger, lika breda. */
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .hero-text,
+  .hero-image {
+    flex: 1; /* dela platsen lika */
+    min-width: 0; /* låt bilden krympa */
+  }
+
+  /* Tre kort i rad. */
+  .cards {
+    flex-direction: row;
+  }
+
+  .card {
+    flex: 1;
+  }
+
+  /* Bokning: formulär 2 delar, "Bra att veta" 1 del. */
+  .booking-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .booking-main {
+    flex: 2;
+  }
+
+  .booking-layout .info-box {
+    flex: 1;
+  }
+
+  /* Sidfot: tre kolumner. */
+  .footer-columns {
+    flex-direction: row;
+  }
+
+  .footer-columns > div {
+    flex: 1;
+  }
+}
